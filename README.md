@@ -53,5 +53,6 @@ top-up tools, which move real funds.
 - Docs: https://fuelai.cloud/docs
 - OpenAPI: https://fuelai.cloud/openapi.json
 - llms.txt: https://fuelai.cloud/llms.txt
+- X: https://x.com/Fuelaicloud
 
 MIT licensed.
