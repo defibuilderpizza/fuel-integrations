@@ -1,0 +1,75 @@
+{
+  "name": "@fuelcompute/plugin-elizaos",
+  "version": "0.1.0",
+  "description": "ElizaOS plugin for Fuel: run your agent on the cheapest healthy compute, paid from its own Solana wallet, and let it check its own balance.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p ."
+  },
+  "license": "MIT",
+  "keywords": [
+    "elizaos",
+    "elizaos-plugin",
+    "ai-agents",
+    "solana",
+    "llm",
+    "compute"
+  ],
+  "dependencies": {
+    "@fuelcompute/sdk": "^0.1.0"
+  },
+  "peerDependencies": {
+    "@elizaos/core": ">=1.0.0"
+  },
+  "devDependencies": {
+    "@elizaos/core": "^2.0.5",
+    "typescript": "^5.6.0"
+  },
+  "agentConfig": {
+    "pluginType": "elizaos:plugin:1.0.0",
+    "pluginParameters": {
+      "FUEL_API_KEY": {
+        "type": "string",
+        "description": "Fuel API key (fuel_sk_…). Or set FUEL_PRIVATE_KEY / SOLANA_PRIVATE_KEY to sign in with the agent's wallet."
+      },
+      "FUEL_PRIVATE_KEY": {
+        "type": "string",
+        "description": "Agent's Solana secret key (base58), used only to sign in to Fuel."
+      },
+      "FUEL_BASE_URL": {
+        "type": "string",
+        "description": "Defaults to https://fuelai.cloud"
+      },
+      "FUEL_SMALL_MODEL": {
+        "type": "string",
+        "description": "Default Qwen/Qwen3.5-9B"
+      },
+      "FUEL_LARGE_MODEL": {
+        "type": "string",
+        "description": "Default openai/gpt-oss-120b"
+      },
+      "FUEL_EMBEDDING_MODEL": {
+        "type": "string",
+        "description": "Optional; enables TEXT_EMBEDDING through Fuel"
+      }
+    }
+  },
+  "homepage": "https://fuelai.cloud/docs/integrations",
+  "author": "Fuel (https://fuelai.cloud)",
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "@fuelcompute/goat-plugin",
+  "version": "0.1.0",
+  "description": "GOAT SDK plugin for Fuel: an agent checks its compute balance, sees prices, runs jobs and tops up from its own Solana wallet.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p ."
+  },
+  "license": "MIT",
+  "keywords": [
+    "goat-sdk",
+    "ai-agents",
+    "solana",
+    "compute",
+    "llm"
+  ],
+  "dependencies": {
+    "@fuelcompute/sdk": "^0.1.0"
+  },
+  "peerDependencies": {
+    "@goat-sdk/core": ">=0.4.0",
+    "@goat-sdk/wallet-solana": ">=0.2.0",
+    "zod": "^3.0.0"
+  },
+  "devDependencies": {
+    "@goat-sdk/core": "0.5.0",
+    "@goat-sdk/wallet-solana": "*",
+    "@solana/web3.js": "1.98.4",
+    "@solana/spl-token": "0.4.9",
+    "zod": "^3.24.0",
+    "typescript": "^5.6.0"
+  },
+  "homepage": "https://fuelai.cloud/docs/integrations",
+  "author": "Fuel (https://fuelai.cloud)",
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "@fuelcompute/sdk",
+  "version": "0.1.0",
+  "description": "Client for Fuel, the compute market for AI agents: wallet sign-in, balance, OpenAI-compatible jobs, market data, compute credits.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p ."
+  },
+  "license": "MIT",
+  "keywords": [
+    "ai-agents",
+    "llm",
+    "openai-compatible",
+    "solana",
+    "compute",
+    "inference"
+  ],
+  "dependencies": {
+    "@noble/curves": "^2.0.0",
+    "bs58": "^6.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  },
+  "homepage": "https://fuelai.cloud/docs/integrations",
+  "author": "Fuel (https://fuelai.cloud)",
+  "publishConfig": {
+    "access": "public"
+  }
+}

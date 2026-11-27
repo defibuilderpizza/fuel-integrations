@@ -1,0 +1,51 @@
+{
+  "name": "@fuelcompute/solana-agent-kit-plugin",
+  "version": "0.1.0",
+  "description": "Solana Agent Kit v2 plugin for Fuel: an agent checks its compute balance, sees prices, runs jobs and tops up from its own wallet.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p ."
+  },
+  "license": "MIT",
+  "keywords": [
+    "solana-agent-kit",
+    "ai-agents",
+    "solana",
+    "compute",
+    "llm"
+  ],
+  "dependencies": {
+    "@fuelcompute/sdk": "^0.1.0"
+  },
+  "peerDependencies": {
+    "solana-agent-kit": ">=2.0.0",
+    "@solana/web3.js": "^1.95.0",
+    "@solana/spl-token": ">=0.4.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "solana-agent-kit": "^2.0.10",
+    "@solana/web3.js": "^1.98.0",
+    "@solana/spl-token": "^0.4.9",
+    "zod": "^3.24.0",
+    "typescript": "^5.6.0"
+  },
+  "homepage": "https://fuelai.cloud/docs/integrations",
+  "author": "Fuel (https://fuelai.cloud)",
+  "publishConfig": {
+    "access": "public"
+  }
+}
