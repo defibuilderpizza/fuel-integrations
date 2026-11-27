@@ -1,6 +1,6 @@
 {
   "name": "@fuelcompute/solana-agent-kit-plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Solana Agent Kit v2 plugin for Fuel: an agent checks its compute balance, sees prices, runs jobs and tops up from its own wallet.",
   "type": "module",
   "main": "dist/index.js",
@@ -47,5 +47,13 @@
   "author": "Fuel (https://fuelai.cloud)",
   "publishConfig": {
     "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/defibuilderpizza/fuel-integrations.git",
+    "directory": "solana-agent-kit"
+  },
+  "bugs": {
+    "url": "https://github.com/defibuilderpizza/fuel-integrations/issues"
   }
 }

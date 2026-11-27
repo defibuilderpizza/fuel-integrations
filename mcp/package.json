@@ -1,6 +1,6 @@
 {
   "name": "@fuelcompute/mcp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "mcpName": "cloud.fuelai/mcp",
   "description": "MCP server for Fuel: check a compute balance, see live prices, run prompts on the cheapest healthy provider, credit top-ups. For Claude, Cursor and any MCP client.",
   "type": "module",
@@ -38,5 +38,13 @@
   "author": "Fuel (https://fuelai.cloud)",
   "publishConfig": {
     "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/defibuilderpizza/fuel-integrations.git",
+    "directory": "mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/defibuilderpizza/fuel-integrations/issues"
   }
 }

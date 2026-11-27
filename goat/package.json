@@ -1,6 +1,6 @@
 {
   "name": "@fuelcompute/goat-plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "GOAT SDK plugin for Fuel: an agent checks its compute balance, sees prices, runs jobs and tops up from its own Solana wallet.",
   "type": "module",
   "main": "dist/index.js",
@@ -47,5 +47,13 @@
   "author": "Fuel (https://fuelai.cloud)",
   "publishConfig": {
     "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/defibuilderpizza/fuel-integrations.git",
+    "directory": "goat"
+  },
+  "bugs": {
+    "url": "https://github.com/defibuilderpizza/fuel-integrations/issues"
   }
 }

@@ -4,12 +4,12 @@
   "title": "Fuel",
   "description": "Compute for AI agents: run prompts on the cheapest healthy provider, see live prices, check balance.",
   "websiteUrl": "https://fuelai.cloud/docs/integrations",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@fuelcompute/mcp",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "transport": { "type": "stdio" },
       "environmentVariables": [
         { "name": "FUEL_API_KEY", "description": "Fuel API key (fuel_sk_…). Or set FUEL_PRIVATE_KEY / FUEL_KEYPAIR to sign in with a Solana wallet.", "isRequired": false, "isSecret": true, "format": "string" },

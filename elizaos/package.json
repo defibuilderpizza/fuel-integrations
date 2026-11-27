@@ -1,6 +1,6 @@
 {
   "name": "@fuelcompute/plugin-elizaos",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "ElizaOS plugin for Fuel: run your agent on the cheapest healthy compute, paid from its own Solana wallet, and let it check its own balance.",
   "type": "module",
   "main": "dist/index.js",
@@ -71,5 +71,13 @@
   "author": "Fuel (https://fuelai.cloud)",
   "publishConfig": {
     "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/defibuilderpizza/fuel-integrations.git",
+    "directory": "elizaos"
+  },
+  "bugs": {
+    "url": "https://github.com/defibuilderpizza/fuel-integrations/issues"
   }
 }

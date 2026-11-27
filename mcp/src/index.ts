@@ -30,7 +30,7 @@ const safe =
     }
   };
 
-const server = new McpServer({ name: "fuel", version: "0.1.1" });
+const server = new McpServer({ name: "fuel", version: "0.1.2" });
 
 server.registerTool(
   "fuel_balance",
