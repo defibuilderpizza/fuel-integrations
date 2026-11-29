@@ -2,20 +2,44 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "cloud.fuelai/mcp",
   "title": "Fuel",
-  "description": "Compute for AI agents: run prompts on the cheapest healthy provider, see live prices, check balance.",
+  "description": "Compute for AI agents: run prompts on the cheapest provider, rent GPUs, see live prices and balance.",
   "websiteUrl": "https://fuelai.cloud/docs/integrations",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@fuelcompute/mcp",
-      "version": "0.1.2",
-      "transport": { "type": "stdio" },
+      "version": "0.1.3",
+      "transport": {
+        "type": "stdio"
+      },
       "environmentVariables": [
-        { "name": "FUEL_API_KEY", "description": "Fuel API key (fuel_sk_…). Or set FUEL_PRIVATE_KEY / FUEL_KEYPAIR to sign in with a Solana wallet.", "isRequired": false, "isSecret": true, "format": "string" },
-        { "name": "FUEL_PRIVATE_KEY", "description": "Base58 Solana secret key the agent signs in with (alternative to FUEL_API_KEY).", "isRequired": false, "isSecret": true, "format": "string" },
-        { "name": "FUEL_KEYPAIR", "description": "Path to a Solana keypair JSON file (alternative to FUEL_API_KEY).", "isRequired": false, "format": "filepath" },
-        { "name": "FUEL_DEFAULT_MODEL", "description": "Model for prompts when none is given (default openai/gpt-oss-120b).", "isRequired": false, "format": "string" }
+        {
+          "name": "FUEL_API_KEY",
+          "description": "Fuel API key (fuel_sk_…). Or set FUEL_PRIVATE_KEY / FUEL_KEYPAIR to sign in with a Solana wallet.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "FUEL_PRIVATE_KEY",
+          "description": "Base58 Solana secret key the agent signs in with (alternative to FUEL_API_KEY).",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "FUEL_KEYPAIR",
+          "description": "Path to a Solana keypair JSON file (alternative to FUEL_API_KEY).",
+          "isRequired": false,
+          "format": "filepath"
+        },
+        {
+          "name": "FUEL_DEFAULT_MODEL",
+          "description": "Model for prompts when none is given (default openai/gpt-oss-120b).",
+          "isRequired": false,
+          "format": "string"
+        }
       ]
     }
   ]

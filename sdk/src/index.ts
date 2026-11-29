@@ -124,6 +124,26 @@ export class Fuel {
     return this.request<{ data: Receipt[] }>("/v1/jobs");
   }
 
+  // ── GPU rentals ────────────────────────────────────────────────────────────
+  /** Rentable GPUs with live prices and stock, cheapest first. */
+  gpus(minMemoryGb?: number) {
+    return this.request<{ rentals_open: boolean; data: GpuOffer[] }>(`/v1/gpus${minMemoryGb ? `?min_memory_gb=${minMemoryGb}` : ""}`, { auth: false });
+  }
+  /** Rent a GPU: a named one ("RTX 4090", or an offer id) or "auto" (the cheapest with min_memory_gb). Billed per second once SSH is ready. */
+  rentGpu(opts: { gpu?: string; min_memory_gb?: number; cloud?: "community" | "secure"; ssh_public_key: string; max_hours?: number }) {
+    return this.request<GpuRental>("/v1/gpus/rentals", { body: opts });
+  }
+  gpuRentals() {
+    return this.request<{ data: GpuRental[] }>("/v1/gpus/rentals");
+  }
+  gpuRental(id: string) {
+    return this.request<GpuRental>(`/v1/gpus/rentals/${encodeURIComponent(id)}`);
+  }
+  /** Ends a rental: the machine is deleted and billing stops at that second. */
+  endGpu(id: string) {
+    return this.request<GpuRental>(`/v1/gpus/rentals/${encodeURIComponent(id)}/end`, { body: {} });
+  }
+
   // ── Compute ────────────────────────────────────────────────────────────────
   chat(body: ChatRequest) {
     return this.request<ChatResponse>("/v1/chat/completions", { body });
@@ -265,3 +285,21 @@ export type Classification = { index: number; label: string; scores: { label: st
 export type ChatMessage = { role: "system" | "user" | "assistant" | "tool"; content: string };
 export type ChatRequest = { model: string; messages: ChatMessage[]; max_tokens?: number; temperature?: number; stop?: string[]; [k: string]: unknown };
 export type ChatResponse = { choices: { message: { role: string; content: string | null } }[]; usage?: Record<string, number>; fuel?: Receipt };
+
+export type GpuOffer = { id: string; gpu_id: string; name: string; memory_gb: number; cloud: "COMMUNITY" | "SECURE"; cost_per_hour_usd: number; price_per_hour_usd: number; availability: string };
+export type GpuRental = {
+  id: string;
+  status: "starting" | "running" | "ended" | "failed";
+  gpu: { name: string; memory_gb: number; cloud: string };
+  price_per_hour_usd: number;
+  charged_usd: number;
+  running_seconds: number;
+  hours_left: number | null;
+  max_hours: number | null;
+  ssh: { host: string; port: number; user: string; command: string; jupyter_tunnel: string } | null;
+  jupyter: { url: string; password: string | null } | null;
+  created_at: string;
+  ready_at: string | null;
+  ended_at: string | null;
+  end_reason: string | null;
+};

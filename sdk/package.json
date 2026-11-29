@@ -1,6 +1,6 @@
 {
   "name": "@fuelcompute/sdk",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Client for Fuel, the compute market for AI agents: wallet sign-in, balance, OpenAI-compatible jobs, market data, compute credits.",
   "type": "module",
   "main": "dist/index.js",

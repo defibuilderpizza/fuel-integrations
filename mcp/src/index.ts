@@ -30,7 +30,7 @@ const safe =
     }
   };
 
-const server = new McpServer({ name: "fuel", version: "0.1.2" });
+const server = new McpServer({ name: "fuel", version: "0.1.3" });
 
 server.registerTool(
   "fuel_balance",
@@ -215,6 +215,56 @@ server.registerTool(
       ? fuel.addCreditRule({ kind: "keep_min", tier: a.tier, min_credits: a.min_credits ?? NaN, target_credits: a.target_credits ?? NaN, max_price_usd: a.max_price_usd ?? NaN })
       : fuel.addCreditRule({ kind: "sell_before_expiry", tier: a.tier, days_before: a.days_before ?? NaN, min_price_usd: a.min_price_usd ?? NaN });
   }),
+);
+
+server.registerTool(
+  "fuel_gpus",
+  {
+    title: "Rentable GPUs",
+    description: "NVIDIA GPUs you can rent by the second (SSH + Jupyter, PyTorch/CUDA installed), cheapest first, with price per hour and stock.",
+    inputSchema: { min_memory_gb: z.number().int().min(0).optional().describe("Only GPUs with at least this much memory"), limit: z.number().int().min(1).max(60).optional() },
+  },
+  safe(async ({ min_memory_gb, limit }: { min_memory_gb?: number; limit?: number }) => {
+    const r = await fuel.gpus(min_memory_gb);
+    return { rentals_open: r.rentals_open, gpus: r.data.slice(0, limit ?? 15) };
+  }),
+);
+
+server.registerTool(
+  "fuel_rent_gpu",
+  {
+    title: "Rent a GPU",
+    description:
+      "Starts a whole GPU, paid per second from the Fuel balance once SSH is ready (15 minutes are held while it runs). gpu: a name like 'RTX 4090', an offer id from fuel_gpus, or 'auto' for the cheapest with min_memory_gb. Needs an SSH public key. One GPU at a time; set max_hours to cap it. Check it with fuel_gpu_rental and always end it with fuel_end_gpu.",
+    inputSchema: {
+      ssh_public_key: z.string().describe("One public key line, e.g. 'ssh-ed25519 AAAA… agent'"),
+      gpu: z.string().optional().describe("Default 'auto'"),
+      min_memory_gb: z.number().int().optional(),
+      cloud: z.enum(["community", "secure"]).optional(),
+      max_hours: z.number().positive().max(720).optional(),
+    },
+  },
+  safe(async (a: { ssh_public_key: string; gpu?: string; min_memory_gb?: number; cloud?: "community" | "secure"; max_hours?: number }) => fuel.rentGpu(a)),
+);
+
+server.registerTool(
+  "fuel_gpu_rental",
+  {
+    title: "GPU rental status",
+    description: "With rental_id: that rental's status, SSH command, Jupyter link and cost so far. Without: your rentals, newest first.",
+    inputSchema: { rental_id: z.string().optional() },
+  },
+  safe(async ({ rental_id }: { rental_id?: string }) => (rental_id ? fuel.gpuRental(rental_id) : fuel.gpuRentals())),
+);
+
+server.registerTool(
+  "fuel_end_gpu",
+  {
+    title: "End a GPU rental",
+    description: "Ends the rental: deletes the machine and its disk, and stops billing at that second.",
+    inputSchema: { rental_id: z.string() },
+  },
+  safe(async ({ rental_id }: { rental_id: string }) => fuel.endGpu(rental_id)),
 );
 
 await server.connect(new StdioServerTransport());
